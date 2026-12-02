@@ -24,7 +24,7 @@
   </nav>
 
   <!-- Cabecera principal de tramitación -->
-  <header class="checkout-header text-center">
+  <header class="text-center">
     <div class="container">
       <p class="hero-tag mt-3 mb-1">Finalizar compra</p>
       <h1 class="section-title mb-2">Tramitar pedido</h1>
@@ -34,23 +34,23 @@
 
   <!-- Contenedor principal en rejilla de Bootstrap (plantilla Checkout) -->
   <main class="container my-5">
-    <form class="checkout-form" method="get">
+    <form method="get">
       <div class="row justify-content-center">
 
         <!-- Columna única centrada con todos los bloques en orden secuencial -->
         <div class="col-lg-8">
 
           <!-- Bloque 1: Datos personales (plantilla Checkout) -->
-          <section class="card form-section-card p-4 mb-4" aria-labelledby="sec-datos-personales">
+          <section class="card p-4 mb-4" aria-labelledby="sec-datos-personales">
             <h2 id="sec-datos-personales" class="h5 fw-semibold mb-3">
-              <i class="bi bi-person-vcard me-2 text-accent"></i>Datos personales
+              <i class="bi bi-person-vcard me-2"></i>Datos personales
             </h2>
-            <p class="small text-muted mb-3">Los campos marcados con <span class="req-mark">*</span> son obligatorios.</p>
+            <p class="small text-muted mb-3">Los campos marcados con <span>*</span> son obligatorios.</p>
 
             <div class="row g-3">
               <div class="col-6">
                 <label for="nombreApellidos" class="form-label">
-                  Nombre y apellidos <span class="req-mark">*</span>
+                  Nombre y apellidos <span>*</span>
                 </label>
                 <input
                   type="text"
@@ -81,7 +81,7 @@
 
               <div class="col-6">
                 <label for="correoElectronico" class="form-label">
-                  Correo electrónico <span class="req-mark">*</span>
+                  Correo electrónico <span>*</span>
                 </label>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-envelope"></i></span>
@@ -98,7 +98,7 @@
 
               <div class="col-6">
                 <label for="telefono" class="form-label">
-                  Número de teléfono <span class="req-mark">*</span>
+                  Número de teléfono <span>*</span>
                 </label>
                 <div class="input-group">
                   <span class="input-group-text">+34</span>
@@ -118,15 +118,15 @@
           </section>
 
           <!-- Bloque 2: Dirección de envío (plantilla Checkout) -->
-          <section class="card form-section-card p-4 mb-4" aria-labelledby="sec-direccion-envio">
+          <section class="card p-4 mb-4" aria-labelledby="sec-direccion-envio">
             <h2 id="sec-direccion-envio" class="h5 fw-semibold mb-3">
-              <i class="bi bi-geo-alt me-2 text-accent"></i>Dirección de envío
+              <i class="bi bi-geo-alt me-2"></i>Dirección de envío
             </h2>
 
             <div class="row g-3">
               <div class="col-8">
                 <label for="calleNumero" class="form-label">
-                  Calle y número <span class="req-mark">*</span>
+                  Calle y número <span>*</span>
                 </label>
                 <input
                   type="text"
@@ -156,7 +156,7 @@
 
               <div class="col-4">
                 <label for="codigoPostal" class="form-label">
-                  Código postal <span class="req-mark">*</span>
+                  Código postal <span>*</span>
                 </label>
                 <input
                   type="text"
@@ -172,7 +172,7 @@
 
               <div class="col-8">
                 <label for="localidad" class="form-label">
-                  Localidad <span class="req-mark">*</span>
+                  Localidad <span>*</span>
                 </label>
                 <input
                   type="text"
@@ -188,7 +188,7 @@
 
               <div class="col-6">
                 <label for="provincia" class="form-label">
-                  Provincia <span class="req-mark">*</span>
+                  Provincia <span>*</span>
                 </label>
                 <select class="form-select" id="provincia" name="provincia" required>
                   <option value="" selected disabled>Selecciona una provincia...</option>
@@ -203,7 +203,7 @@
 
               <div class="col-6">
                 <label for="pais" class="form-label">
-                  País <span class="req-mark">*</span>
+                  País <span>*</span>
                 </label>
                 <select class="form-select" id="pais" name="pais" required>
                   <option value="" disabled>Selecciona un país...</option>
@@ -217,17 +217,17 @@
           </section>
 
           <!-- Bloque 3: Tipo de envío con 3 tarjetas en fila (plantilla Pricing) -->
-          <section class="card form-section-card p-4 mb-4" aria-labelledby="sec-tipo-envio">
+          <section class="card p-4 mb-4" aria-labelledby="sec-tipo-envio">
             <h2 id="sec-tipo-envio" class="h5 fw-semibold mb-3">
-              <i class="bi bi-truck me-2 text-accent"></i>Tipo de envío <span class="req-mark">*</span>
+              <i class="bi bi-truck me-2"></i>Tipo de envío <span>*</span>
             </h2>
 
-            <div class="row row-cols-3 g-3 pricing-shipping-row">
+            <div class="row row-cols-3 g-3">
               <div class="col">
-                <div class="card shipping-card h-100 text-center p-3">
+                <div class="card h-100 text-center p-3">
                   <div class="card-body d-flex flex-column p-0">
                     <h3 class="h6 fw-semibold mb-1">Envío estándar</h3>
-                    <p class="price-highlight my-2">3,95 €</p>
+                    <p class="my-2">3,95 €</p>
                     <p class="small text-muted mb-3">3-5 días laborables</p>
                     <div class="form-check d-inline-flex justify-content-center mt-auto">
                       <input
@@ -246,10 +246,10 @@
               </div>
 
               <div class="col">
-                <div class="card shipping-card h-100 text-center p-3">
+                <div class="card h-100 text-center p-3">
                   <div class="card-body d-flex flex-column p-0">
                     <h3 class="h6 fw-semibold mb-1">Envío urgente</h3>
-                    <p class="price-highlight my-2">6,95 €</p>
+                    <p class="my-2">6,95 €</p>
                     <p class="small text-muted mb-3">24-48 horas</p>
                     <div class="form-check d-inline-flex justify-content-center mt-auto">
                       <input
@@ -267,10 +267,10 @@
               </div>
 
               <div class="col">
-                <div class="card shipping-card h-100 text-center p-3">
+                <div class="card h-100 text-center p-3">
                   <div class="card-body d-flex flex-column p-0">
                     <h3 class="h6 fw-semibold mb-1">Recogida en punto de entrega</h3>
-                    <p class="price-highlight my-2">0,00 €</p>
+                    <p class="my-2">0,00 €</p>
                     <p class="small text-muted mb-3">Listo en 24-48 horas</p>
                     <div class="form-check d-inline-flex justify-content-center mt-auto">
                       <input
@@ -290,16 +290,15 @@
           </section>
 
           <!-- Bloque 4: Método de pago con 4 tarjetas, radio buttons y descripción (plantilla Features) -->
-          <section class="card form-section-card p-4 mb-4" aria-labelledby="sec-metodo-pago">
+          <section class="card p-4 mb-4" aria-labelledby="sec-metodo-pago">
             <h2 id="sec-metodo-pago" class="h5 fw-semibold mb-3">
-              <i class="bi bi-credit-card me-2 text-accent"></i>Método de pago <span class="req-mark">*</span>
+              <i class="bi bi-credit-card me-2"></i>Método de pago <span>*</span>
             </h2>
 
-            <div class="payment-options">
+            <div>
               <!-- Opción 1: Tarjeta de crédito o débito -->
-              <div class="payment-item mb-3">
+              <div class="mb-3">
                 <input
-                  class="payment-radio"
                   type="radio"
                   name="metodoPago"
                   id="pagoTarjeta"
@@ -309,19 +308,18 @@
                 >
                 <label class="card p-3" for="pagoTarjeta">
                   <span class="d-flex align-items-center gap-3">
-                    <span class="feature-icon-box"><i class="bi bi-credit-card-2-front"></i></span>
+                    <span><i class="bi bi-credit-card-2-front"></i></span>
                     <span class="fw-semibold">Tarjeta de crédito o débito</span>
                   </span>
-                  <span class="payment-desc small text-muted mt-2 pt-2 border-top d-block">
+                  <span class="small text-muted mt-2 pt-2 border-top d-block">
                     Pago inmediato y seguro mediante tarjeta bancaria sin cargos adicionales ni almacenamiento de datos en este formulario.
                   </span>
                 </label>
               </div>
 
               <!-- Opción 2: PayPal -->
-              <div class="payment-item mb-3">
+              <div class="mb-3">
                 <input
-                  class="payment-radio"
                   type="radio"
                   name="metodoPago"
                   id="pagoPaypal"
@@ -330,19 +328,18 @@
                 >
                 <label class="card p-3" for="pagoPaypal">
                   <span class="d-flex align-items-center gap-3">
-                    <span class="feature-icon-box"><i class="bi bi-wallet2"></i></span>
+                    <span><i class="bi bi-wallet2"></i></span>
                     <span class="fw-semibold">PayPal</span>
                   </span>
-                  <span class="payment-desc small text-muted mt-2 pt-2 border-top d-block">
+                  <span class="small text-muted mt-2 pt-2 border-top d-block">
                     Completa tu compra utilizando el saldo o los métodos asociados a tu cuenta de PayPal de forma rápida.
                   </span>
                 </label>
               </div>
 
               <!-- Opción 3: Transferencia bancaria -->
-              <div class="payment-item mb-3">
+              <div class="mb-3">
                 <input
-                  class="payment-radio"
                   type="radio"
                   name="metodoPago"
                   id="pagoTransferencia"
@@ -351,19 +348,18 @@
                 >
                 <label class="card p-3" for="pagoTransferencia">
                   <span class="d-flex align-items-center gap-3">
-                    <span class="feature-icon-box"><i class="bi bi-bank"></i></span>
+                    <span><i class="bi bi-bank"></i></span>
                     <span class="fw-semibold">Transferencia bancaria</span>
                   </span>
-                  <span class="payment-desc small text-muted mt-2 pt-2 border-top d-block">
+                  <span class="small text-muted mt-2 pt-2 border-top d-block">
                     Realiza el ingreso mediante transferencia a la cuenta indicada tras la solicitud; el pedido se prepara al confirmarse.
                   </span>
                 </label>
               </div>
 
               <!-- Opción 4: Pago contra reembolso -->
-              <div class="payment-item">
+              <div>
                 <input
-                  class="payment-radio"
                   type="radio"
                   name="metodoPago"
                   id="pagoReembolso"
@@ -372,10 +368,10 @@
                 >
                 <label class="card p-3" for="pagoReembolso">
                   <span class="d-flex align-items-center gap-3">
-                    <span class="feature-icon-box"><i class="bi bi-cash-coin"></i></span>
+                    <span><i class="bi bi-cash-coin"></i></span>
                     <span class="fw-semibold">Pago contra reembolso</span>
                   </span>
-                  <span class="payment-desc small text-muted mt-2 pt-2 border-top d-block">
+                  <span class="small text-muted mt-2 pt-2 border-top d-block">
                     Abona el importe del pedido directamente en el momento de la entrega según las condiciones disponibles para tu envío.
                   </span>
                 </label>
@@ -384,14 +380,14 @@
           </section>
 
           <!-- Bloque 5: Resumen del pedido -->
-          <aside class="card summary-card p-4 mb-4">
+          <aside class="card p-4 mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h2 class="h5 fw-semibold mb-0">Resumen del pedido</h2>
-              <span class="badge rounded-pill badge-count">6 artículos</span>
+              <span class="badge rounded-pill">6 artículos</span>
             </div>
 
             <!-- Lista de productos con cantidad, precio unitario y total de línea -->
-            <ul class="list-group list-group-flush summary-list mb-0">
+            <ul class="list-group list-group-flush mb-0">
               <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
                 <div class="me-3">
                   <h6 class="my-0 fw-semibold">Camiseta</h6>
@@ -424,15 +420,15 @@
 
               <li class="list-group-item d-flex justify-content-between align-items-center px-0 pt-3 pb-1 border-top">
                 <span class="fw-semibold fs-6">Importe total</span>
-                <strong class="total-amount">79,40 €</strong>
+                <strong>79,40 €</strong>
               </li>
             </ul>
           </aside>
 
           <!-- Bloque 6: Confirmación del pedido, aceptación de condiciones y botones de acción -->
-          <section class="card form-section-card p-4" id="confirmacion-enviada" aria-labelledby="sec-confirmacion">
+          <section class="card p-4" id="confirmacion-enviada" aria-labelledby="sec-confirmacion">
             <h2 id="sec-confirmacion" class="h5 fw-semibold mb-3">
-              <i class="bi bi-check2-circle me-2 text-accent"></i>Confirmación del pedido
+              <i class="bi bi-check2-circle me-2"></i>Confirmación del pedido
             </h2>
 
             <div class="form-check mb-4">
@@ -444,14 +440,14 @@
                 required
               >
               <label class="form-check-label small" for="aceptoCondiciones">
-                Acepto las <a href="order.html#contacto">condiciones de compra</a> y la <a href="order.html#contacto">política de privacidad</a>. <span class="req-mark">*</span>
+                Acepto las <a href="order.html#contacto">condiciones de compra</a> y la <a href="order.html#contacto">política de privacidad</a>. <span>*</span>
               </label>
             </div>
             <div class="d-flex gap-3">
               <button type="submit" class="btn btn-checkout flex-grow-1">
                 <i class="bi bi-bag-check me-2"></i>Confirmar y tramitar pedido
               </button>
-              <a href="MiTienda.html" class="btn btn-back-shop d-inline-flex align-items-center justify-content-center">
+              <a href="MiTienda.html" class="btn d-inline-flex align-items-center justify-content-center">
                 <i class="bi bi-arrow-left me-2"></i>Volver a la página de compra
               </a>
             </div>
