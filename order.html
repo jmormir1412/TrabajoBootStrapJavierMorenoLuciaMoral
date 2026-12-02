@@ -35,58 +35,10 @@
   <!-- Contenedor principal en rejilla de Bootstrap (plantilla Checkout) -->
   <main class="container my-5">
     <form class="checkout-form" method="get">
-      <div class="row g-5">
+      <div class="row justify-content-center">
 
-        <!-- Columna lateral derecha: resumen del pedido -->
-        <div class="col-5 order-last">
-          <aside class="card summary-card p-4 sticky-top">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h2 class="h5 fw-semibold mb-0">Resumen del pedido</h2>
-              <span class="badge rounded-pill badge-count">6 artículos</span>
-            </div>
-
-            <!-- Lista de productos con cantidad, precio unitario y total de línea -->
-            <ul class="list-group list-group-flush summary-list mb-3">
-              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
-                <div class="me-3">
-                  <h6 class="my-0 fw-semibold">Camiseta</h6>
-                  <small class="text-muted d-block">Cantidad: 2 · Precio unitario: 15,00 €</small>
-                </div>
-                <span class="fw-semibold">30,00 €</span>
-              </li>
-
-              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
-                <div class="me-3">
-                  <h6 class="my-0 fw-semibold">Mochila</h6>
-                  <small class="text-muted d-block">Cantidad: 1 · Precio unitario: 29,90 €</small>
-                </div>
-                <span class="fw-semibold">29,90 €</span>
-              </li>
-
-              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
-                <div class="me-3">
-                  <h6 class="my-0 fw-semibold">Calcetines</h6>
-                  <small class="text-muted d-block">Cantidad: 3 · Precio unitario: 6,50 €</small>
-                </div>
-                <span class="fw-semibold">19,50 €</span>
-              </li>
-
-              <!-- Subtotal e importe total (sin gastos de envío) -->
-              <li class="list-group-item d-flex justify-content-between px-0 pt-3 pb-2">
-                <span>Subtotal</span>
-                <strong class="fw-semibold">79,40 €</strong>
-              </li>
-
-              <li class="list-group-item d-flex justify-content-between align-items-center px-0 pt-3 pb-1 border-top">
-                <span class="fw-semibold fs-6">Importe total</span>
-                <strong class="total-amount">79,40 €</strong>
-              </li>
-            </ul>
-          </aside>
-        </div>
-
-        <!-- Columna principal izquierda: datos personales, dirección, envío, pago y confirmación -->
-        <div class="col-7">
+        <!-- Columna única centrada con todos los bloques en orden secuencial -->
+        <div class="col-lg-8">
 
           <!-- Bloque 1: Datos personales (plantilla Checkout) -->
           <section class="card form-section-card p-4 mb-4" aria-labelledby="sec-datos-personales">
@@ -254,7 +206,7 @@
                   País <span class="req-mark">*</span>
                 </label>
                 <select class="form-select" id="pais" name="pais" required>
-                  <option value="" selected disabled>Selecciona un país...</option>
+                  <option value="" disabled>Selecciona un país...</option>
                   <option value="España" selected>España</option>
                   <option value="Portugal">Portugal</option>
                   <option value="Francia">Francia</option>
@@ -431,7 +383,53 @@
             </div>
           </section>
 
-          <!-- Bloque 5: Confirmación del pedido, aceptación de condiciones y botones de acción -->
+          <!-- Bloque 5: Resumen del pedido (movido aquí antes de la confirmación) -->
+          <aside class="card summary-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-semibold mb-0">Resumen del pedido</h2>
+              <span class="badge rounded-pill badge-count">6 artículos</span>
+            </div>
+
+            <!-- Lista de productos con cantidad, precio unitario y total de línea -->
+            <ul class="list-group list-group-flush summary-list mb-0">
+              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
+                <div class="me-3">
+                  <h6 class="my-0 fw-semibold">Camiseta</h6>
+                  <small class="text-muted d-block">Cantidad: 2 · Precio unitario: 15,00 €</small>
+                </div>
+                <span class="fw-semibold">30,00 €</span>
+              </li>
+
+              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
+                <div class="me-3">
+                  <h6 class="my-0 fw-semibold">Mochila</h6>
+                  <small class="text-muted d-block">Cantidad: 1 · Precio unitario: 29,90 €</small>
+                </div>
+                <span class="fw-semibold">29,90 €</span>
+              </li>
+
+              <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-3">
+                <div class="me-3">
+                  <h6 class="my-0 fw-semibold">Calcetines</h6>
+                  <small class="text-muted d-block">Cantidad: 3 · Precio unitario: 6,50 €</small>
+                </div>
+                <span class="fw-semibold">19,50 €</span>
+              </li>
+
+              <!-- Subtotal e importe total (sin gastos de envío) -->
+              <li class="list-group-item d-flex justify-content-between px-0 pt-3 pb-2">
+                <span>Subtotal</span>
+                <strong class="fw-semibold">79,40 €</strong>
+              </li>
+
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0 pt-3 pb-1 border-top">
+                <span class="fw-semibold fs-6">Importe total</span>
+                <strong class="total-amount">79,40 €</strong>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Bloque 6: Confirmación del pedido, aceptación de condiciones y botones de acción -->
           <section class="card form-section-card p-4" id="confirmacion-enviada" aria-labelledby="sec-confirmacion">
             <h2 id="sec-confirmacion" class="h5 fw-semibold mb-3">
               <i class="bi bi-check2-circle me-2 text-accent"></i>Confirmación del pedido
@@ -473,4 +471,12 @@
           <p>Calidad y buen gusto en cada pedido.</p>
           <div class="social">
             <a href="order.html#contacto"><i class="bi bi-instagram"></i></a>
-            <a href="
+            <a href="order.html#contacto"><i class="bi bi-facebook"></i></a>
+            <a href="order.html#contacto"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
