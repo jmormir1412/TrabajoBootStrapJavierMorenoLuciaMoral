@@ -4,205 +4,434 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mi Tienda</title>
+
+  <!-- Bootstrap CSS y Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tu hoja de estilos externa -->
   <link href="style.css" rel="stylesheet">
+
+  <style>
+    /* Inicializa el contador de artículos en CSS */
+    body {
+      counter-reset: total-articulos;
+      background-color: #faf9fd;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Ocultamos los checkboxes que controlan cada producto */
+    .prod-check {
+      display: none;
+    }
+
+    /* Cada checkbox marcado suma 1 al contador de artículos */
+    .prod-check:checked {
+      counter-increment: total-articulos;
+    }
+
+    /* Muestra el número acumulado usando el contador CSS */
+    .cart-count-css::after {
+      content: counter(total-articulos);
+    }
+
+    /* Por defecto, los artículos dentro del carrito lateral están ocultos */
+    .cart-item-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #ece8f8;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Cuando se marca cada producto, se muestra su fila en el carrito de la derecha */
+    #prod-1:checked ~ .shop-layout .item-1,
+    #prod-2:checked ~ .shop-layout .item-2,
+    #prod-3:checked ~ .shop-layout .item-3,
+    #prod-4:checked ~ .shop-layout .item-4,
+    #prod-5:checked ~ .shop-layout .item-5,
+    #prod-6:checked ~ .shop-layout .item-6 {
+      display: flex;
+    }
+
+    /* Si hay al menos un producto marcado, ocultamos el mensaje de carrito vacío */
+    .prod-check:checked ~ .shop-layout .empty-cart-msg {
+      display: none;
+    }
+
+    /* Si hay al menos un producto marcado, activamos visualmente el botón de tramitar */
+    .prod-check:checked ~ .shop-layout .btn-checkout-css {
+      opacity: 1;
+      pointer-events: auto;
+      background-color: #6c5ce7;
+      color: #fff;
+    }
+
+    /* Cambio visual en el botón de la tarjeta cuando el producto ya está añadido */
+    #prod-1:checked ~ .shop-layout label[for="prod-1"].btn-add,
+    #prod-2:checked ~ .shop-layout label[for="prod-2"].btn-add,
+    #prod-3:checked ~ .shop-layout label[for="prod-3"].btn-add,
+    #prod-4:checked ~ .shop-layout label[for="prod-4"].btn-add,
+    #prod-5:checked ~ .shop-layout label[for="prod-5"].btn-add,
+    #prod-6:checked ~ .shop-layout label[for="prod-6"].btn-add {
+      background-color: #198754;
+      color: #fff;
+      border-color: #198754;
+    }
+
+    /* Columna fija a la derecha para el carrito en pantallas grandes */
+    .cart-sidebar {
+      position: sticky;
+      top: 85px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #ece8f8;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cart-item-info img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ece8f8;
+    }
+
+    .btn-remove-css {
+      color: #dc3545;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-remove-css:hover {
+      background: #fdecea;
+    }
+
+    /* Botón de tramitar desactivado hasta que se elija algo */
+    .btn-checkout-css {
+      opacity: 0.5;
+      pointer-events: none;
+      background-color: #6c5ce7;
+      color: #fff;
+      border: none;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Barra de navegación -->
-  <nav class="navbar navbar-expand sticky-top site-nav">
-    <div class="container">
-      <a class="navbar-brand brand" href="MiTienda.html">Mi Tienda</a>
-      <div class="ms-auto d-flex gap-3 align-items-center">
-        <a class="nav-link" href="#articulos">Artículos</a>
-        <a class="nav-link" href="#contacto">Contacto</a>
-        <button class="btn btn-cart-nav position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carritoPanel">
-          <i class="bi bi-bag"></i>
-          <span class="cart-count" id="contador">0</span>
-        </button>
+  <!-- INTERRUPTORES OCULTOS (Uno por cada artículo) -->
+  <input type="checkbox" id="prod-1" class="prod-check">
+  <input type="checkbox" id="prod-2" class="prod-check">
+  <input type="checkbox" id="prod-3" class="prod-check">
+  <input type="checkbox" id="prod-4" class="prod-check">
+  <input type="checkbox" id="prod-5" class="prod-check">
+  <input type="checkbox" id="prod-6" class="prod-check">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="shop-layout">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand sticky-top site-nav bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand brand fw-bold" href="MiTienda.html">Mi Tienda</a>
+
+        <div class="ms-auto d-flex gap-3 align-items-center">
+          <a class="nav-link" href="#articulos">Artículos</a>
+          <a class="nav-link" href="#contacto">Contacto</a>
+          <a href="#carritoLateral" class="btn btn-cart-nav position-relative">
+            <i class="bi bi-bag"></i>
+            <!-- Contador dinámico con CSS -->
+            <span class="badge rounded-pill bg-primary cart-count-css"></span>
+          </a>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <!-- Hero -->
-  <header class="hero text-center">
-    <div class="container">
-      <p class="hero-tag">Nueva colección</p>
-      <h1>Encuentra tu estilo</h1>
-      <p class="lead">Artículos seleccionados con cariño, listos para ti.</p>
-      <a href="#articulos" class="btn btn-hero">Ver artículos</a>
-    </div>
-  </header>
-
-  <main class="container my-5 py-3">
-
-    <!-- ÁLBUM DE ARTÍCULOS -->
-    <section id="articulos">
-      <h2 class="section-title">Nuestros artículos</h2>
-      <p class="section-sub">Elige lo que más te guste y añádelo al carrito.</p>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="album"></div>
-    </section>
-
-  </main>
-
-  <!-- CARRITO (panel lateral derecho con carrusel) -->
-  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="carritoPanel">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title brand">Tu carrito</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
-    </div>
-
-    <div class="offcanvas-body d-flex flex-column p-0">
-      <div id="carritoCarousel" class="carousel slide my-auto" data-bs-ride="false">
-        <div class="carousel-inner" id="carritoItems"></div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carritoCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carritoCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
+    <!-- HERO -->
+    <header class="hero text-center py-5">
+      <div class="container">
+        <p class="hero-tag">Nueva colección</p>
+        <h1>Encuentra tu estilo</h1>
+        <p class="lead">Artículos seleccionados con cariño, listos para ti.</p>
+        <a href="#articulos" class="btn btn-hero">Ver artículos</a>
       </div>
+    </header>
 
-      <div class="cart-footer">
-        <p class="total mb-3">Total <strong id="total">0.00 €</strong></p>
-        <!-- Lleva directamente a la página de tramitar pedido -->
-        <button class="btn btn-checkout w-100" id="btnTramitar" disabled onclick="window.location.href='order.html'">
-          <i class="bi bi-bag-check me-2"></i>Tramitar pedido
-        </button>
+    <!-- CONTENIDO: CATÁLOGO A LA IZQUIERDA + CARRITO A LA DERECHA -->
+    <main class="container my-5 py-3" id="articulos">
+      <div class="row g-4 align-items-start">
+
+        <!-- COLUMNA IZQUIERDA (8 columnas): ARTÍCULOS -->
+        <div class="col-lg-8">
+          <h2 class="section-title">Nuestros artículos</h2>
+          <p class="section-sub mb-4">Pulsa en un artículo para sumarlo a tu carrito de la derecha.</p>
+
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+            <!-- Producto 1 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/camiseta.jpg" class="card-img-top" alt="Camiseta">
+                  <span class="price-tag">15.00 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Camiseta</h5>
+                  <label for="prod-1" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/gorra.jpg" class="card-img-top" alt="Gorra">
+                  <span class="price-tag">12.50 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Gorra</h5>
+                  <label for="prod-2" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/mochila.jpg" class="card-img-top" alt="Mochila">
+                  <span class="price-tag">29.90 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Mochila</h5>
+                  <label for="prod-3" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/zapatillas.jpg" class="card-img-top" alt="Zapatillas">
+                  <span class="price-tag">49.99 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Zapatillas</h5>
+                  <label for="prod-4" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/sudadera.jpg" class="card-img-top" alt="Sudadera">
+                  <span class="price-tag">34.00 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Sudadera</h5>
+                  <label for="prod-5" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="col">
+              <div class="card product-card h-100">
+                <div class="img-wrap">
+                  <img src="img/calcetines.jpg" class="card-img-top" alt="Calcetines">
+                  <span class="price-tag">6.50 €</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Calcetines</h5>
+                  <label for="prod-6" class="btn btn-outline-primary btn-add mt-auto" role="button">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir / Quitar
+                  </label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (4 columnas): APARTADO FIJO DEL CARRITO -->
+        <aside class="col-lg-4" id="carritoLateral">
+          <div class="cart-sidebar">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+              <h4 class="brand mb-0">Tu carrito</h4>
+              <span class="badge bg-light text-dark border">
+                Artículos: <strong class="cart-count-css"></strong>
+              </span>
+            </div>
+
+            <!-- Mensaje cuando no hay artículos seleccionados -->
+            <div class="empty-cart-msg text-center text-muted py-5">
+              <i class="bi bi-bag fs-1 d-block mb-2"></i>
+              <p class="mb-0">Tu carrito está vacío</p>
+              <small>Selecciona artículos de la izquierda para sumarlos aquí.</small>
+            </div>
+
+            <!-- Lista de artículos que aparecen al pulsar "Añadir" -->
+            <div class="cart-items-list">
+
+              <div class="cart-item-row item-1">
+                <div class="cart-item-info">
+                  <img src="img/camiseta.jpg" alt="Camiseta">
+                  <div>
+                    <h6 class="mb-0">Camiseta</h6>
+                    <small class="text-muted">15.00 €</small>
+                  </div>
+                </div>
+                <label for="prod-1" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+              <div class="cart-item-row item-2">
+                <div class="cart-item-info">
+                  <img src="img/gorra.jpg" alt="Gorra">
+                  <div>
+                    <h6 class="mb-0">Gorra</h6>
+                    <small class="text-muted">12.50 €</small>
+                  </div>
+                </div>
+                <label for="prod-2" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+              <div class="cart-item-row item-3">
+                <div class="cart-item-info">
+                  <img src="img/mochila.jpg" alt="Mochila">
+                  <div>
+                    <h6 class="mb-0">Mochila</h6>
+                    <small class="text-muted">29.90 €</small>
+                  </div>
+                </div>
+                <label for="prod-3" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+              <div class="cart-item-row item-4">
+                <div class="cart-item-info">
+                  <img src="img/zapatillas.jpg" alt="Zapatillas">
+                  <div>
+                    <h6 class="mb-0">Zapatillas</h6>
+                    <small class="text-muted">49.99 €</small>
+                  </div>
+                </div>
+                <label for="prod-4" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+              <div class="cart-item-row item-5">
+                <div class="cart-item-info">
+                  <img src="img/sudadera.jpg" alt="Sudadera">
+                  <div>
+                    <h6 class="mb-0">Sudadera</h6>
+                    <small class="text-muted">34.00 €</small>
+                  </div>
+                </div>
+                <label for="prod-5" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+              <div class="cart-item-row item-6">
+                <div class="cart-item-info">
+                  <img src="img/calcetines.jpg" alt="Calcetines">
+                  <div>
+                    <h6 class="mb-0">Calcetines</h6>
+                    <small class="text-muted">6.50 €</small>
+                  </div>
+                </div>
+                <label for="prod-6" class="btn-remove-css" title="Quitar">
+                  <i class="bi bi-trash"></i>
+                </label>
+              </div>
+
+            </div>
+
+            <!-- Pie del carrito -->
+            <div class="mt-4 pt-3 border-top">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span>Total de artículos:</span>
+                <strong class="fs-5 cart-count-css"></strong>
+              </div>
+
+              <a href="order.html" class="btn btn-checkout-css w-100 py-2">
+                <i class="bi bi-bag-check me-2"></i>Tramitar pedido
+              </a>
+            </div>
+          </div>
+        </aside>
+
       </div>
-    </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="contacto">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <h5 class="brand">Mi Tienda</h5>
+            <p>Calidad y buen gusto en cada pedido.</p>
+            <div class="social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <h6>Contacto</h6>
+            <p><i class="bi bi-telephone me-2"></i>+34 600 000 000</p>
+            <p><i class="bi bi-envelope me-2"></i>info@mitienda.com</p>
+            <p><i class="bi bi-geo-alt me-2"></i>Calle Ejemplo, 123 · Algeciras</p>
+          </div>
+          <div class="col-md-4">
+            <h6>Horario</h6>
+            <p><i class="bi bi-clock me-2"></i>Lunes a viernes: 9:00 – 20:00</p>
+            <p><i class="bi bi-clock me-2"></i>Sábados: 10:00 – 14:00</p>
+          </div>
+        </div>
+        <p class="copy">© 2026 Mi Tienda. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
   </div>
 
-  <!-- FOOTER DE CONTACTO -->
-  <footer class="site-footer" id="contacto">
-    <div class="container">
-      <div class="row gy-4">
-        <div class="col-md-4">
-          <h5 class="brand">Mi Tienda</h5>
-          <p>Calidad y buen gusto en cada pedido.</p>
-          <div class="social">
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-twitter-x"></i></a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <h6>Contacto</h6>
-          <p><i class="bi bi-telephone me-2"></i>+34 600 000 000</p>
-          <p><i class="bi bi-envelope me-2"></i>info@mitienda.com</p>
-          <p><i class="bi bi-geo-alt me-2"></i>Calle Ejemplo, 123 · Algeciras</p>
-        </div>
-        <div class="col-md-4">
-          <h6>Horario</h6>
-          <p><i class="bi bi-clock me-2"></i>Lunes a viernes: 9:00 – 20:00</p>
-          <p><i class="bi bi-clock me-2"></i>Sábados: 10:00 – 14:00</p>
-        </div>
-      </div>
-      <p class="copy">© 2026 Mi Tienda. Todos los derechos reservados.</p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Coloca tus fotos en una carpeta "img/" junto a MiTienda.html con estos nombres:
-    // camiseta.jpg, gorra.jpg, mochila.jpg, zapatillas.jpg, sudadera.jpg, calcetines.jpg
-    const productos = [
-      { id: 1, nombre: "Camiseta",   precio: 15.00, img: "img/camiseta.jpg" },
-      { id: 2, nombre: "Gorra",      precio: 12.50, img: "img/gorra.jpg" },
-      { id: 3, nombre: "Mochila",    precio: 29.90, img: "img/mochila.jpg" },
-      { id: 4, nombre: "Zapatillas", precio: 49.99, img: "img/zapatillas.jpg" },
-      { id: 5, nombre: "Sudadera",   precio: 34.00, img: "img/sudadera.jpg" },
-      { id: 6, nombre: "Calcetines", precio: 6.50,  img: "img/calcetines.jpg" }
-    ];
-
-    function imagenFallback(imgEl, nombre) {
-      imgEl.onerror = null;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
-        <rect width="500" height="350" fill="#ece8f8"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6c5ce7" font-family="Poppins, sans-serif" font-size="24" font-weight="600">${nombre}</text>
-      </svg>`;
-      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    let carrito = [];
-
-    const album = document.getElementById("album");
-    const carritoItems = document.getElementById("carritoItems");
-    const totalEl = document.getElementById("total");
-    const contador = document.getElementById("contador");
-    const btnTramitar = document.getElementById("btnTramitar");
-
-    productos.forEach(p => {
-      album.innerHTML += `
-        <div class="col">
-          <div class="card product-card h-100">
-            <div class="img-wrap">
-              <img src="${p.img}" class="card-img-top" alt="${p.nombre}" onerror="imagenFallback(this, '${p.nombre}')">
-              <span class="price-tag">${p.precio.toFixed(2)} €</span>
-            </div>
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title">${p.nombre}</h5>
-              <button class="btn btn-add mt-auto" onclick="agregar(${p.id})">
-                <i class="bi bi-plus-lg me-1"></i>Añadir al carrito
-              </button>
-            </div>
-          </div>
-        </div>`;
-    });
-
-    function agregar(id) {
-      const producto = productos.find(p => p.id === id);
-      const existente = carrito.find(i => i.id === id);
-      if (existente) existente.cantidad++;
-      else carrito.push({ ...producto, cantidad: 1 });
-      pintarCarrito();
-    }
-
-    function quitar(id) {
-      carrito = carrito.filter(i => i.id !== id);
-      pintarCarrito();
-    }
-
-    function pintarCarrito() {
-      const unidades = carrito.reduce((s, i) => s + i.cantidad, 0);
-      contador.textContent = unidades;
-      contador.style.display = unidades ? "flex" : "none";
-
-      if (carrito.length === 0) {
-        carritoItems.innerHTML = `
-          <div class="carousel-item active">
-            <div class="cart-slide empty">
-              <i class="bi bi-bag"></i>
-              <p>Tu carrito está vacío</p>
-            </div>
-          </div>`;
-        totalEl.textContent = "0.00 €";
-        btnTramitar.disabled = true;
-        return;
-      }
-
-      carritoItems.innerHTML = carrito.map((item, i) => `
-        <div class="carousel-item ${i === 0 ? "active" : ""}">
-          <div class="cart-slide">
-            <img src="${item.img}" alt="${item.nombre}" onerror="imagenFallback(this, '${item.nombre}')">
-            <h5>${item.nombre}</h5>
-            <p>${item.cantidad} × ${item.precio.toFixed(2)} € = <strong>${(item.cantidad * item.precio).toFixed(2)} €</strong></p>
-            <button class="btn btn-remove btn-sm" onclick="quitar(${item.id})">
-              <i class="bi bi-trash me-1"></i>Quitar
-            </button>
-          </div>
-        </div>`).join("");
-
-      const total = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
-      totalEl.textContent = total.toFixed(2) + " €";
-      btnTramitar.disabled = false;
-    }
-
-    pintarCarrito();
-  </script>
 </body>
 </html>
